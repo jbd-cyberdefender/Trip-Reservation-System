@@ -12,11 +12,11 @@ from utils import INDEX_OFFSET, ROWS, SEATS_PER_ROW, get_cost_matrix, build_seat
 
 reservations_bp = Blueprint("reservations", __name__)
 
-TICKET_KEY = "INFOTC4320"   # matches the pattern of the e-tickets already in the database
+TICKET_KEY = "INFOTC4320"  
 
 
 def create_reservation_code(first_name):
-    '''H. Interleave the first name with INFOTC4320.
+    '''combine the first name with INFOTC4320.
     e.g. Alice -> AIlNiFcOeTC4320, Bob -> BIoNbFOTC4320'''
     code = []
     for i in range(max(len(first_name), len(TICKET_KEY))):
