@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Portal</title>
+  <style>
+    .chart { font-family: monospace; font-size: 1.2em; }
+    .chart td { padding: 4px 10px; text-align: center; }
+    .taken { color: red; font-weight: bold; }
+    .open { color: green; }
+    table.res { border-collapse: collapse; }
+    table.res th, table.res td { border: 1px solid #999; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <a href="/">Main Menu</a> | <a href="{{ url_for('admin.logout') }}">Log Out</a>
+
+  <h1>Admin Portal</h1>
+
+  {% for msg in get_flashed_messages() %}
+    <p>{{ msg }}</p>
+  {% endfor %}
+
+  <h2>Seating Chart</h2>
+  <p>O = open, X = taken</p>
+  <table class="chart">
+    {% for row in chart %}
+      <tr>
+        <td>Row {{ loop.index }}</td>
+        {% for seat in row %}
+          <td class="{{ 'taken' if seat == 'X' else 'open' }}">{{ seat }}</td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Total Sales: ${{ "{:,.2f}".format(total_sales) }}</h2>
+
+  <h2>Reservations ({{ reservations|length }})</h2>
+  {% if reservations %}
+    <table class="res">
+      <tr>
+        <th>Name</th><th>Row</th><th>Seat</th><th>Reservation Code</th><th></th>
+      </tr>
+      {% for r in reservations %}
+        <tr>
+          <td>{{ r.passengerName }}</td>
+          <td>{{ r.seatRow + 1}}</td>
+          <td>{{ r.seatColumn + 1 }}</td>
+          <td>{{ r.eTicketNumber }}</td>
+          <td>
+            <form method="post" action="{{ url_for('admin.delete_reservation', res_id=r.id) }}"
+                  onsubmit="return confirm('Delete this reservation?');">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>No reservations yet.</p>
+  {% endif %}
+</body>
+</html>
